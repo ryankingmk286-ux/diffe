@@ -1,416 +1,717 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Will you be my Valentine? 💘</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', 'Comic Sans MS', cursive, sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        body {
-            min-height: 100vh;
-            background: linear-gradient(145deg, #ffdde1 0%, #fff0f5 100%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow-x: hidden;
-            padding: 20px;
-        }
+<title>For My Nishuu ❤️</title>
 
-        /* heart balloons background */
-        .balloon-heart {
-            position: absolute;
-            font-size: 2.2rem;
-            opacity: 0.6;
-            animation: float 8s infinite ease-in-out;
-            pointer-events: none;
-            z-index: 0;
-            user-select: none;
-        }
+<style>
 
-        @keyframes float {
-            0% { transform: translateY(0vh) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(5deg); }
-            100% { transform: translateY(0vh) rotate(0deg); }
-        }
+/* ===== GENERAL DESIGN ===== */
 
-        .card {
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(8px);
-            border-radius: 60px 60px 40px 40px;
-            padding: 2.5rem 2rem;
-            box-shadow: 0 20px 35px rgba(210, 80, 120, 0.25);
-            border: 3px solid white;
-            max-width: 550px;
-            width: 100%;
-            text-align: center;
-            z-index: 10;
-            position: relative;
-            margin: 20px 0;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        h1, h2 {
-            font-weight: 600;
-            color: #b34167;
-            text-shadow: 2px 2px 0 #ffe2ec;
-            letter-spacing: 1px;
-            margin-bottom: 20px;
-        }
+body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #ffe1ef, #e9dcff, #fff0f7);
+    color: #713d67;
+    text-align: center;
+    overflow-x: hidden;
+}
 
-        h1 { font-size: 2.2rem; }
-        h2 { font-size: 1.9rem; }
+html {
+    scroll-behavior: smooth;
+}
 
-        .question {
-            font-size: 2.5rem;
-            margin: 25px 0 30px;
-            color: #c7416b;
-        }
+header {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    position: relative;
+}
 
-        .button-panel {
-            display: flex;
-            gap: 30px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin: 30px 0 20px;
-        }
+h1 {
+    font-size: clamp(35px, 8vw, 55px);
+    color: #d84c91;
+    margin-bottom: 20px;
+}
 
-        .btn {
-            border: none;
-            background: #ffb3c6;
-            padding: 18px 45px;
-            border-radius: 60px;
-            font-size: 2rem;
-            font-weight: bold;
-            color: #a12e51;
-            box-shadow: 0 10px 0 #d46b8d, 0 5px 25px #ffb3c6;
-            cursor: pointer;
-            transition: 0.08s linear;
-            border: 3px solid white;
-            min-width: 140px;
-        }
+h2 {
+    color: #d84c91;
+    margin-bottom: 20px;
+}
 
-        .btn:active {
-            transform: translateY(6px);
-            box-shadow: 0 4px 0 #d46b8d, 0 8px 20px #fbaac3;
-        }
+p {
+    line-height: 1.8;
+}
 
-        .message-box {
-            background: rgba(255, 240, 245, 0.9);
-            border-radius: 50px;
-            padding: 20px;
-            margin: 20px 0;
-            font-size: 1.7rem;
-            border: 3px dashed #ff99bb;
-            color: #b63b62;
-            line-height: 1.4;
-            white-space: pre-line;
-        }
+.subtitle {
+    font-size: 19px;
+    color: #98618e;
+}
 
-        .next-box {
-            background: #ffc0cb; /* light pink */
-            padding: 16px 30px;
-            border-radius: 40px;
-            display: inline-flex;
-            align-items: center;
-            gap: 15px;
-            font-size: 2rem;
-            font-weight: 600;
-            color: #981f49;
-            box-shadow: 0 6px 0 #b34e6e;
-            border: 3px solid white;
-            margin-top: 25px;
-            cursor: pointer;
-            transition: 0.1s;
-        }
+.card {
+    background: rgba(255,255,255,0.65);
+    border: 2px solid #ffc3df;
+    border-radius: 25px;
+    padding: 30px 20px;
+    margin: 20px auto;
+    max-width: 750px;
+    width: 92%;
+    box-shadow: 0 10px 30px rgba(211,100,160,0.12);
+}
 
-        .next-box:active {
-            transform: translateY(5px);
-            box-shadow: 0 2px 0 #b34e6e;
-        }
+section {
+    padding: 35px 10px;
+}
 
-        .arrow {
-            font-size: 2.5rem;
-            line-height: 1;
-        }
+.message {
+    font-size: 18px;
+    color: #875579;
+    margin-top: 20px;
+    line-height: 1.9;
+}
 
-        .reasons-list {
-            text-align: left;
-            font-size: 1.8rem;
-            list-style: none;
-            background: #fff0f7;
-            padding: 30px 30px 30px 50px;
-            border-radius: 50px;
-            border: 4px solid white;
-            margin: 25px 0;
-        }
+button {
+    background: linear-gradient(135deg, #ff80b5, #c68cff);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 23px;
+    margin: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
 
-        .reasons-list li {
-            margin: 20px 0;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            color: #a13359;
-        }
+button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 5px 15px #e9a5d1;
+}
 
-        .footer-small {
-            font-size: 1.3rem;
-            color: #b35377;
-            margin: 10px;
-        }
+/* ===== FLOATING HEARTS ===== */
 
-        /* kiss / teddy animations */
-        .floating-emoji {
-            position: absolute;
-            font-size: 3rem;
-            animation: flyKiss 4s infinite alternate ease-in-out;
-            pointer-events: none;
-            z-index: 5;
-        }
-        @keyframes flyKiss {
-            0% { transform: translate(0, 0) rotate(0deg); }
-            100% { transform: translate(30px, -30px) rotate(15deg); }
-        }
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 20px;
+    pointer-events: none;
+    animation: floatUp 7s linear forwards;
+    z-index: 5;
+}
 
-        .teddy-container {
-            text-align: center;
-            margin: 50px 0 30px;
-            font-size: 6rem;
-            filter: drop-shadow(0 15px 10px #e7a2b5);
-        }
-        .hug-text {
-            font-size: 2rem;
-            background: #ffd9e6;
-            padding: 20px;
-            border-radius: 100px;
-            display: inline-block;
-        }
-    </style>
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ===== PANDA SECTION ===== */
+
+.panda-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    margin: 35px 0;
+}
+
+.panda {
+    font-size: clamp(65px, 15vw, 90px);
+    animation: pandaBounce 1.5s infinite alternate;
+}
+
+.panda:first-child {
+    animation-delay: 0.2s;
+}
+
+.kiss {
+    font-size: 35px;
+    animation: kissMove 1s infinite alternate;
+}
+
+@keyframes pandaBounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-12px); }
+}
+
+@keyframes kissMove {
+    from { transform: scale(0.8); }
+    to { transform: scale(1.3); }
+}
+
+/* ===== STAR SECTION ===== */
+
+.star {
+    display: inline-block;
+    font-size: 40px;
+    color: #ffb83f;
+    margin: 15px;
+    cursor: pointer;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { opacity: 0.5; }
+    to {
+        opacity: 1;
+        text-shadow: 0 0 20px #ffb83f;
+    }
+}
+
+/* ===== LOVE JAR ===== */
+
+.jar {
+    font-size: 100px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.jar:hover {
+    transform: scale(1.15) rotate(8deg);
+}
+
+/* ===== PHOTO GALLERY ===== */
+
+.gallery {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.gallery img {
+    width: 190px;
+    height: 220px;
+    object-fit: cover;
+    border: 5px solid white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px #d99aba;
+}
+
+/* ===== SECRET MESSAGE ===== */
+
+#secret {
+    display: none;
+}
+
+#giftMessage {
+    display: none;
+}
+
+#letterMessage {
+    min-height: 75px;
+}
+
+footer {
+    padding: 45px 15px;
+    color: #d84c91;
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width: 500px) {
+    .gallery img {
+        width: 42%;
+        height: 180px;
+    }
+
+    .card {
+        padding: 25px 15px;
+    }
+}
+
+</style>
 </head>
+
 <body>
-    <!-- balloon container fixed background -->
-    <div id="balloon-container" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:1;"></div>
 
-    <!-- page 0 / index (will you be my valentine) -->
-    <div id="page0" class="page active" style="display: flex; width:100%; flex-direction:column; align-items:center;">
-        <div class="card">
-            <h1>💖 will you be my Valentine? 💖</h1>
-            <div class="question">💘</div>
-            <div class="button-panel">
-                <button class="btn" id="yesBtn">YES</button>
-                <button class="btn" id="noBtn">NO</button>
-            </div>
-            <!-- message shows after clicking any button -->
-            <div id="valentineMessage" class="message-box" style="min-height: 100px;">❤️</div>
-            <!-- bottom next box -->
-            <div id="nextToReasons" class="next-box" style="visibility: hidden;">
-                <span>next</span>
-                <span class="arrow">➡️</span>
-            </div>
+<!-- ===== OPENING SCREEN ===== -->
+
+<header>
+
+    <h1>Hey, My Nishuu ❤️</h1>
+
+    <p class="subtitle">
+        I made a little world just for you.
+    </p>
+
+    <p class="message">
+        Because in my world,<br>
+        you're the most beautiful part. 🥹
+    </p>
+
+    <button onclick="scrollToUniverse()">
+        Enter Our Universe ✨
+    </button>
+
+</header>
+
+
+<!-- ===== OUR UNIVERSE ===== -->
+
+<section id="universe">
+
+    <div class="card">
+
+        <h2>🌙 Our Little Universe</h2>
+
+        <p>
+            Every star has something I want to tell you.
+        </p>
+
+        <div>
+            <span class="star" onclick="showStar(0)">★</span>
+            <span class="star" onclick="showStar(1)">★</span>
+            <span class="star" onclick="showStar(2)">★</span>
+            <span class="star" onclick="showStar(3)">★</span>
         </div>
+
+        <p class="message" id="starMessage">
+            Touch a star, my love ❤️
+        </p>
+
     </div>
 
-    <!-- page 1 : reasons i love u -->
-    <div id="page1" class="page" style="display: none; width:100%; flex-direction:column; align-items:center;">
-        <div class="card">
-            <h2>✨ Reason why i love u ? ✨</h2>
-            <ul class="reasons-list">
-                <li>💘 ur beautiful smile</li>
-                <li>🥰 ur kindnessss and care</li>
-                <li>💞 ennoda amma mari pathukuriga</li>
-                <li>💖 neega ennoda life ah super ah jolly ah mathitiga</li>
-            </ul>
-            <div id="oneHugBox" class="next-box">
-                <span>one hug?</span>
-                <span class="arrow">🤗</span>
-            </div>
+</section>
+
+
+<!-- ===== PANDA LOVE ===== -->
+
+<section id="pandas">
+
+    <div class="card">
+
+        <h2>🐼 Our Little Panda Love</h2>
+
+        <p>
+            Two little pandas, one big love!
+        </p>
+
+        <div class="panda-container">
+
+            <div class="panda">🐼</div>
+
+            <div class="kiss">💋</div>
+
+            <div class="panda">🐼</div>
+
         </div>
+
+        <p class="message">
+            Sending my favourite person the biggest hug! 🫂
+        </p>
+
+        <button onclick="pandaHug()">
+            Give me a hug! ❤️
+        </button>
+
+        <p class="message" id="pandaMessage">
+            Waiting for your hug...
+        </p>
+
     </div>
 
-    <!-- page 2 : my valentine promise -->
-    <div id="page2" class="page" style="display: none; width:100%; flex-direction:column; align-items:center;">
-        <div class="card">
-            <h2>💍 My Valentine promise 💍</h2>
-            <div class="message-box" style="font-size:2rem; line-height:1.5;">
-                ungala naa eppavum happy ah pathutann<br>
-                ungaluku naa ennku neega avlodha seri ah<br>
-                apm innu oru 5 years la papa lam tharen seri ahh
-            </div>
-            <div id="finalSupriseBox" class="next-box">
-                <span>final suprise</span>
-                <span class="arrow">🎁</span>
-            </div>
-        </div>
+</section>
+
+
+<!-- ===== LOVE LETTERS ===== -->
+
+<section>
+
+    <div class="card">
+
+        <h2>💌 Open When...</h2>
+
+        <p>Choose a little letter from me.</p>
+
+        <button onclick="letter(0)">
+            When you miss me
+        </button>
+
+        <button onclick="letter(1)">
+            When you're sad
+        </button>
+
+        <button onclick="letter(2)">
+            When you need love
+        </button>
+
+        <p class="message" id="letterMessage">
+            Choose a letter, Nishuu 🥹
+        </p>
+
     </div>
 
-    <!-- page 3 : final suprise with heart balloons, kiss emoji, teddy -->
-    <div id="page3" class="page" style="display: none; width:100%; flex-direction:column; align-items:center; position:relative;">
-        <div class="card" style="background: rgba(255,230,240,0.8);">
-            <h2>💝 for you always 💝</h2>
-            <div class="teddy-container">
-                🧸
-            </div>
-            <div class="hug-text">
-                hug me forever .........
-            </div>
+</section>
+
+
+<!-- ===== LOVE JAR ===== -->
+
+<section>
+
+    <div class="card">
+
+        <h2>🫙 Our Love Jar</h2>
+
+        <p>
+            Tap the jar to receive a little love note.
+        </p>
+
+        <div class="jar" onclick="loveNote()">
+            🫙
         </div>
+
+        <p class="message" id="jarMessage">
+            A little surprise is waiting...
+        </p>
+
     </div>
 
-    <script>
-        (function() {
-            // ---- generate floating heart balloons (20) ----
-            const balloonContainer = document.getElementById('balloon-container');
-            function createBalloons() {
-                for (let i = 0; i < 22; i++) {
-                    const heart = document.createElement('div');
-                    heart.className = 'balloon-heart';
-                    const hearts = ['❤️', '🧡', '💛', '💚', '💙', '💜', '🤍', '🩷', '❤️‍🔥', '💖', '💗', '💓', '💞', '🩵'];
-                    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
-                    heart.style.left = Math.random() * 100 + '%';
-                    heart.style.top = Math.random() * 100 + '%';
-                    heart.style.fontSize = (1.8 + Math.random() * 2) + 'rem';
-                    heart.style.animationDuration = (5 + Math.random() * 8) + 's';
-                    heart.style.animationDelay = (Math.random() * 5) + 's';
-                    heart.style.transform = `rotate(${Math.random() * 30 - 15}deg)`;
-                    balloonContainer.appendChild(heart);
-                }
-            }
-            createBalloons();
+</section>
 
-            // ---- page management ----
-            const pages = {
-                page0: document.getElementById('page0'),
-                page1: document.getElementById('page1'),
-                page2: document.getElementById('page2'),
-                page3: document.getElementById('page3')
-            };
 
-            function showPage(pageId) {
-                // remove floating kiss emojis if leaving page3
-                if (pageId !== 'page3') {
-                    const emojis = document.querySelectorAll('.floating-emoji');
-                    emojis.forEach(el => el.remove());
-                }
-                Object.values(pages).forEach(p => p.style.display = 'none');
-                pages[pageId].style.display = 'flex';
-                // if we are on page3, add floaters
-                if (pageId === 'page3') {
-                    addFinalFloaters();
-                }
-            }
+<!-- ===== COMPLIMENT GENERATOR ===== -->
 
-            // ---- page0 logic (yes/no) ----
-            const yesBtn = document.getElementById('yesBtn');
-            const noBtn = document.getElementById('noBtn');
-            const valentineMsg = document.getElementById('valentineMessage');
-            const nextToReasons = document.getElementById('nextToReasons');
+<section>
 
-            // track if YES was clicked (to allow next)
-            let yesClicked = false;
-            // track if any button clicked (to show next box, but next works only if yesClicked)
-            let anyClicked = false;
+    <div class="card">
 
-            // no button click
-            noBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                valentineMsg.innerText = 'ipidi lam sola kudathu 😤';
-                nextToReasons.style.visibility = 'visible';
-                anyClicked = true;
-                yesClicked = false;  // no means NOT allowed to proceed
-            });
+        <h2>🌷 A Little Compliment For You</h2>
 
-            // yes button click
-            yesBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                valentineMsg.innerHTML = "happy Valentine's day papa 💕<br>neega ennaku romba special thangoo 💖";
-                nextToReasons.style.visibility = 'visible';
-                anyClicked = true;
-                yesClicked = true;   // yes means allowed to proceed
-            });
+        <p>
+            Because you deserve compliments every day.
+        </p>
 
-            // next button on page0: only moves to page1 if yes was clicked
-            nextToReasons.addEventListener('click', () => {
-                if (yesClicked) {
-                    showPage('page1');
-                } else {
-                    // if no clicked or no answer, do nothing (or a little shake / alert)
-                    // optionally add a tiny feedback
-                    valentineMsg.innerText = 'ipidi lam sola kudathu 😤 (first say YES!)';
-                    nextToReasons.style.transform = 'scale(0.95)';
-                    setTimeout(() => nextToReasons.style.transform = '', 200);
-                }
-            });
+        <button onclick="compliment()">
+            Tell me something ❤️
+        </button>
 
-            // ---- page1 : one hug? -> page2 ----
-            document.getElementById('oneHugBox').addEventListener('click', () => {
-                showPage('page2');
-            });
+        <p class="message" id="complimentMessage">
+            Tap to see something special.
+        </p>
 
-            // ---- page2 : final suprise -> page3 ----
-            document.getElementById('finalSupriseBox').addEventListener('click', () => {
-                showPage('page3');
-            });
+    </div>
 
-            // ---- final page floaters ----
-            function addFinalFloaters() {
-                // remove any old ones first
-                const oldEmojis = document.querySelectorAll('.floating-emoji');
-                oldEmojis.forEach(el => el.remove());
+</section>
 
-                // create 12 kiss/move emojis
-                for (let i = 0; i < 12; i++) {
-                    const em = document.createElement('div');
-                    em.className = 'floating-emoji';
-                    const emojis = ['💋', '💋', '💋', '💋', '💋', '😘', '😘', '😗', '😙', '😚', '💕', '💞', '💖'];
-                    em.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
-                    em.style.left = Math.random() * 90 + '%';
-                    em.style.top = Math.random() * 90 + '%';
-                    em.style.fontSize = (2.5 + Math.random() * 2) + 'rem';
-                    em.style.animation = `flyKiss ${3 + Math.random() * 5}s infinite alternate ease-in-out`;
-                    em.style.animationDelay = Math.random() * 2 + 's';
-                    document.body.appendChild(em);
-                }
-            }
 
-            // start at page0
-            showPage('page0');
+<!-- ===== OUR MEMORIES ===== -->
 
-            // extra protection: if someone tries to click next without yes, page stays
-            // also ensure next button does nothing on no, we already did
-        })();
-    </script>
+<section>
 
-    <!-- additional tiny style -->
-    <style>
-        .page {
-            width: 100%;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-        }
-        #page0 .next-box {
-            transition: 0.2s;
-            user-select: none;
-        }
-        @media (max-width: 500px) {
-            .btn { font-size: 1.8rem; padding: 15px 25px; min-width: 120px; }
-            .card { padding: 1.8rem 1rem; }
-            h1 { font-size: 1.8rem; }
-            .reasons-list { font-size: 1.4rem; }
-        }
-        .balloon-heart {
-            text-shadow: 0 5px 10px rgba(255, 100, 150, 0.5);
-        }
-        /* small shake hint */
-        .next-box {
-            cursor: pointer;
-        }
-    </style>
+    <div class="card">
+
+        <h2>📸 Our Memories</h2>
+
+        <p>
+            Every picture has a little piece of my heart.
+        </p>
+
+        <div class="gallery">
+
+            <img src="images/photo1.jpg" alt="Our memory 1">
+
+            <img src="images/photo2.jpg" alt="Our memory 2">
+
+            <img src="images/photo3.jpg" alt="Our memory 3">
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ===== SURPRISE GIFT ===== -->
+
+<section>
+
+    <div class="card">
+
+        <h2>🎁 A Little Gift For You</h2>
+
+        <p>
+            I have something waiting for you.
+        </p>
+
+        <div class="jar" onclick="openGift()">
+            🎁
+        </div>
+
+        <p class="message" id="giftMessage">
+            <!-- Gift message appears here -->
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ===== SECRET MESSAGE ===== -->
+
+<section>
+
+    <div class="card">
+
+        <h2>🔐 One Last Secret</h2>
+
+        <p>
+            There is something I want you to know.
+        </p>
+
+        <button onclick="revealSecret()">
+            Open My Secret ❤️
+        </button>
+
+        <p id="secret" class="message">
+
+            Nishuu... ❤️
+
+            If I could choose one person to meet
+            in every lifetime, in every universe,
+            it would always be you.
+
+            You're my favourite notification,
+            my happiest thought and my sweetest
+            reason to smile.
+
+            Distance is just a number.
+            What you mean to me is beyond words.
+
+            I love you, my Nishuu. 🥹❤️
+
+            In every universe, it's you.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ===== FOOTER ===== -->
+
+<footer>
+
+    <h2>Made With Love ❤️</h2>
+
+    <p>
+        Forever my favourite person.
+    </p>
+
+    <p>
+        Yours, always. 🐼💗
+    </p>
+
+</footer>
+
+
+<!-- ===== JAVASCRIPT ===== -->
+
+<script>
+
+/* OUR UNIVERSE */
+
+function scrollToUniverse() {
+    document.getElementById("universe")
+    .scrollIntoView({behavior:"smooth"});
+}
+
+const stars = [
+
+    "You are the brightest part of my universe. ✨",
+
+    "Your smile is my favourite view. ❤️",
+
+    "Distance cannot change what you mean to me. 🥹",
+
+    "If I had to choose again, I would still choose you. 💗"
+
+];
+
+function showStar(index) {
+
+    document.getElementById("starMessage")
+    .innerText = stars[index];
+
+}
+
+
+/* PANDA HUG */
+
+function pandaHug() {
+
+    const messages = [
+
+        "Biggest panda hug for my Nishuu! 🐼❤️",
+
+        "Imagine me hugging you right now! 🥹",
+
+        "One hug from you can make my day! 💗",
+
+        "Sending unlimited hugs across the distance! 🫂"
+
+    ];
+
+    const random = Math.floor(
+        Math.random() * messages.length
+    );
+
+    document.getElementById("pandaMessage")
+    .innerText = messages[random];
+
+}
+
+
+/* LOVE LETTERS */
+
+const letters = [
+
+    "I wish I could be beside you right now. Until then, remember that someone is always thinking about you. ❤️",
+
+    "Whatever happens, you deserve happiness, care and all the beautiful things in this world. 🥹",
+
+    "You are loved more than these little words could ever explain. Never forget that. 💗"
+
+];
+
+function letter(index) {
+
+    document.getElementById("letterMessage")
+    .innerText = letters[index];
+
+}
+
+
+/* LOVE JAR */
+
+const notes = [
+
+    "Your smile makes my entire day better. ❤️",
+
+    "I am so lucky to have you in my life. 🥹",
+
+    "You are my favourite person.",
+
+    "I wish I could pause time during our happiest moments. 💗",
+
+    "No special occasion. Just a reminder that I love you.",
+
+    "You make ordinary days feel magical. ✨",
+
+    "My favourite place is wherever you are."
+
+];
+
+function loveNote() {
+
+    let random = Math.floor(
+        Math.random() * notes.length
+    );
+
+    document.getElementById("jarMessage")
+    .innerText = notes[random];
+
+}
+
+
+/* COMPLIMENTS */
+
+const compliments = [
+
+    "Your smile is my favourite thing in this world. 🌷",
+
+    "You make my ordinary days beautiful.",
+
+    "Your little efforts mean everything to me. ❤️",
+
+    "You are more special than you realise. 🥹",
+
+    "I could listen to you talk for hours.",
+
+    "You make my world a happier place."
+
+];
+
+function compliment() {
+
+    let random = Math.floor(
+        Math.random() * compliments.length
+    );
+
+    document.getElementById("complimentMessage")
+    .innerText = compliments[random];
+
+}
+
+
+/* GIFT */
+
+function openGift() {
+
+    const gift = document.getElementById("giftMessage");
+
+    gift.style.display = "block";
+
+    gift.innerText =
+    "Surpriseee Nishuu! 🎁❤️ Your gift is a promise that I'll keep choosing you, appreciating you and making little efforts to make you smile. You deserve all the happiness! 🥹";
+
+}
+
+
+/* SECRET */
+
+function revealSecret() {
+
+    document.getElementById("secret")
+    .style.display = "block";
+
+}
+
+
+/* FLOATING HEARTS */
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    const emojis = ["❤️","💗","💕","💖","🌷"];
+
+    heart.innerText = emojis[
+        Math.floor(Math.random() * emojis.length)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.animationDuration =
+    (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+
+}
+
+setInterval(createHeart, 900);
+
+</script>
+
 </body>
 </html>
